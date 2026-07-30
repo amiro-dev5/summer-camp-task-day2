@@ -1,0 +1,347 @@
+{
+  "tech": [
+    {
+      "id": 1,
+      "question": "What does HTML stand for?",
+      "options": [
+        "Hyper Text Markup Language",
+        "High Tech Modern Language",
+        "Hyper Transfer Mode Logic",
+        "Home Tool Markup Language"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 2,
+      "question": "Which HTTP status code represents 'Not Found'?",
+      "options": ["200", "500", "404", "302"],
+      "answer": 2
+    },
+    {
+      "id": 3,
+      "question": "Which language is primarily used for web styling?",
+      "options": ["Python", "CSS", "Java", "C++"],
+      "answer": 1
+    },
+    {
+      "id": 4,
+      "question": "Which storage mechanism stores data with no expiration time?",
+      "options": ["SessionStorage", "Cookies", "LocalStorage", "Cache"],
+      "answer": 2
+    },
+    {
+      "id": 5,
+      "question": "What keyword is used to declare a constant in JavaScript?",
+      "options": ["var", "let", "const", "static"],
+      "answer": 2
+    },
+    {
+      "id": 6,
+      "question": "Which company developed the JavaScript language?",
+      "options": ["Netscape", "Microsoft", "Google", "IBM"],
+      "answer": 0
+    },
+    {
+      "id": 7,
+      "question": "What symbol is used for ID selectors in CSS?",
+      "options": [".", "#", "*", "&"],
+      "answer": 1
+    },
+    {
+      "id": 8,
+      "question": "Which method turns a JSON object into a string in JS?",
+      "options": ["JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.toString()"],
+      "answer": 1
+    },
+    {
+      "id": 9,
+      "question": "What does API stand for?",
+      "options": [
+        "Application Programming Interface",
+        "Automated Program Integration",
+        "Applied Process Interaction",
+        "Advanced Protocol Identifier"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 10,
+      "question": "Which Git command clones a repository to your local machine?",
+      "options": ["git fetch", "git pull", "git clone", "git fork"],
+      "answer": 2
+    }
+  ],
+  "maths": [
+    {
+      "id": 1,
+      "question": "What is the square root of 144?",
+      "options": ["10", "12", "14", "16"],
+      "answer": 1
+    },
+    {
+      "id": 2,
+      "question": "Solve: 15 % of 200 = ?",
+      "options": ["20", "25", "30", "35"],
+      "answer": 2
+    },
+    {
+      "id": 3,
+      "question": "What is the value of Pi rounded to two decimal places?",
+      "options": ["3.12", "3.14", "3.16", "3.18"],
+      "answer": 1
+    },
+    {
+      "id": 4,
+      "question": "If x + 5 = 12, what is the value of x?",
+      "options": ["5", "6", "7", "8"],
+      "answer": 2
+    },
+    {
+      "id": 5,
+      "question": "What is the smallest prime number?",
+      "options": ["0", "1", "2", "3"],
+      "answer": 2
+    },
+    {
+      "id": 6,
+      "question": "What is 7 multiplied by 8?",
+      "options": ["54", "56", "58", "60"],
+      "answer": 1
+    },
+    {
+      "id": 7,
+      "question": "What is the sum of angles in a triangle?",
+      "options": ["90°", "180°", "270°", "360°"],
+      "answer": 1
+    },
+    {
+      "id": 8,
+      "question": "Solve: 2^4 (2 to the power of 4) = ?",
+      "options": ["8", "12", "16", "32"],
+      "answer": 2
+    },
+    {
+      "id": 9,
+      "question": "What is the average of 10, 20, and 30?",
+      "options": ["15", "20", "25", "30"],
+      "answer": 1
+    },
+    {
+      "id": 10,
+      "question": "Solve: (8 * 5) / 2 = ?",
+      "options": ["15", "20", "25", "40"],
+      "answer": 1
+    }
+  ],
+  "english": [
+    {
+      "id": 1,
+      "question": "Which of the following is a synonym for 'Abundant'?",
+      "options": ["Scarce", "Plentiful", "Rare", "Empty"],
+      "answer": 1
+    },
+    {
+      "id": 2,
+      "question": "Choose the correct spelling:",
+      "options": ["Accommodate", "Acomodate", "Accomodate", "Acommodate"],
+      "answer": 0
+    },
+    {
+      "id": 3,
+      "question": "Identify the noun in this sentence: 'She runs fast.'",
+      "options": ["She", "runs", "fast", "None"],
+      "answer": 0
+    },
+    {
+      "id": 4,
+      "question": "What is the antonym of 'Optimistic'?",
+      "options": ["Hopeful", "Pessimistic", "Positive", "Confident"],
+      "answer": 1
+    },
+    {
+      "id": 5,
+      "question": "Fill in the blank: 'He _____ to school every day.'",
+      "options": ["go", "goes", "going", "gone"],
+      "answer": 1
+    },
+    {
+      "id": 6,
+      "question": "Which sentence is in the past perfect tense?",
+      "options": [
+        "I had eaten lunch.",
+        "I ate lunch.",
+        "I am eating lunch.",
+        "I will eat lunch."
+      ],
+      "answer": 0
+    },
+    {
+      "id": 7,
+      "question": "What type of word is 'Quickly'?",
+      "options": ["Noun", "Adjective", "Adverb", "Verb"],
+      "answer": 2
+    },
+    {
+      "id": 8,
+      "question": "Which idiom means 'to face a difficult situation courageously'?",
+      "options": [
+        "Bite the bullet",
+        "Break a leg",
+        "Spill the beans",
+        "Hit the sack"
+      ],
+      "answer": 0
+    },
+    {
+      "id": 9,
+      "question": "Choose the correct plural form of 'Child':",
+      "options": ["Childs", "Childrens", "Children", "Childes"],
+      "answer": 2
+    },
+    {
+      "id": 10,
+      "question": "Fill in the blank: 'Neither of the options _____ correct.'",
+      "options": ["is", "are", "were", "have"],
+      "answer": 0
+    }
+  ],
+  "psychometric": [
+    {
+      "id": 1,
+      "question": "Which number comes next in the series: 2, 4, 8, 16, ___?",
+      "options": ["24", "28", "32", "36"],
+      "answer": 2
+    },
+    {
+      "id": 2,
+      "question": "Forest is to Tree as Building is to ___?",
+      "options": ["Brick", "Room", "Door", "Roof"],
+      "answer": 0
+    },
+    {
+      "id": 3,
+      "question": "If ALL BLOOPS ARE FOOPS and ALL FOOPS ARE LALAS, then ALL BLOOPS ARE DEFINITELY LALAS.",
+      "options": ["True", "False", "Uncertain", "None"],
+      "answer": 0
+    },
+    {
+      "id": 4,
+      "question": "Which word does NOT belong in the group?",
+      "options": ["Apple", "Banana", "Carrot", "Grape"],
+      "answer": 2
+    },
+    {
+      "id": 5,
+      "question": "Complete the sequence: 100, 95, 85, 70, ___?",
+      "options": ["50", "55", "60", "45"],
+      "answer": 0
+    },
+    {
+      "id": 6,
+      "question": "Light is to Dark as Knowledge is to ___?",
+      "options": ["Ignorance", "Wisdom", "School", "Intelligence"],
+      "answer": 0
+    },
+    {
+      "id": 7,
+      "question": "Rearrange the letters 'T O P O T A' to form a word:",
+      "options": ["Tomato", "Potato", "Topto", "Patato"],
+      "answer": 1
+    },
+    {
+      "id": 8,
+      "question": "Which number is the odd one out: 3, 5, 7, 9, 11?",
+      "options": ["3", "5", "9", "11"],
+      "answer": 2
+    },
+    {
+      "id": 9,
+      "question": "If CAT is coded as 3120, how is DOG coded?",
+      "options": ["4157", "4158", "3157", "4147"],
+      "answer": 0
+    },
+    {
+      "id": 10,
+      "question": "A clock shows 3:00. What is the angle between the hour and minute hands?",
+      "options": ["45°", "60°", "90°", "120°"],
+      "answer": 2
+    }
+  ],
+  "general": [
+    {
+      "id": 1,
+      "question": "Which planet is known as the Red Planet?",
+      "options": ["Venus", "Mars", "Jupiter", "Saturn"],
+      "answer": 1
+    },
+    {
+      "id": 2,
+      "question": "What is the largest ocean on Earth?",
+      "options": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Pacific Ocean",
+        "Arctic Ocean"
+      ],
+      "answer": 2
+    },
+    {
+      "id": 3,
+      "question": "Who painted the Mona Lisa?",
+      "options": [
+        "Vincent van Gogh",
+        "Leonardo da Vinci",
+        "Pablo Picasso",
+        "Michelangelo"
+      ],
+      "answer": 1
+    },
+    {
+      "id": 4,
+      "question": "What chemical element has the symbol 'O'?",
+      "options": ["Gold", "Oxygen", "Osmium", "Silver"],
+      "answer": 1
+    },
+    {
+      "id": 5,
+      "question": "Which is the smallest continent by land area?",
+      "options": ["Europe", "Antarctica", "Australia", "South America"],
+      "answer": 2
+    },
+    {
+      "id": 6,
+      "question": "How many days are in a leap year?",
+      "options": ["364", "365", "366", "367"],
+      "answer": 2
+    },
+    {
+      "id": 7,
+      "question": "What is the hardest natural substance on Earth?",
+      "options": ["Gold", "Iron", "Diamond", "Platinum"],
+      "answer": 2
+    },
+    {
+      "id": 8,
+      "question": "Which instrument is used to measure atmospheric pressure?",
+      "options": ["Thermometer", "Barometer", "Hygrometer", "Speedometer"],
+      "answer": 1
+    },
+    {
+      "id": 9,
+      "question": "Which gas do plants absorb from the atmosphere for photosynthesis?",
+      "options": ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+      "answer": 2
+    },
+    {
+      "id": 10,
+      "question": "What is the speed of light approximately?",
+      "options": [
+        "150,000 km/s",
+        "300,000 km/s",
+        "450,000 km/s",
+        "600,000 km/s"
+      ],
+      "answer": 1
+    }
+  ]
+}

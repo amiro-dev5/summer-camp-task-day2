@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Master - Professional Quiz Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Background Canvas for Icons Rain -->
+  <canvas id="rainCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header Area -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo-icon">🧠</span>
+        <h1 class="logo-text">QuizMaster</h1>
+      </div>
+      
+      <div class="header-actions">
+        <button id="historyBtn" class="icon-btn" title="View Saved Scores">⭐ Favorites</button>
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch" for="themeToggle">
+            <input type="checkbox" id="themeToggle" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Box -->
+    <main class="quiz-card" id="mainCard">
+      
+      <!-- Category Selection View -->
+      <section id="categoryView" class="view">
+        <h2 class="view-title">Select a Category</h2>
+        <p class="view-subtitle">Choose a domain to start your assessment</p>
+        <div class="category-grid" id="categoryContainer"></div>
+      </section>
+
+      <!-- Quiz Question View -->
+      <section id="quizView" class="view hidden">
+        <div class="quiz-top-bar">
+          <button id="backToCatBtn" class="btn-text">← Categories</button>
+          <span id="categoryBadge" class="badge">Category</span>
+          <div id="timerBox" class="timer-badge">⏱️ <span id="timeLeft">15</span>s</div>
+        </div>
+
+        <div class="progress-bar-container">
+          <div id="progressBar" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="question-header">
+          <span id="questionCounter">Question 1 of 10</span>
+        </div>
+
+        <h3 id="questionText" class="question-text">Loading question...</h3>
+
+        <div id="optionsContainer" class="options-grid"></div>
+
+        <div id="feedbackMessage" class="feedback-msg hidden"></div>
+      </section>
+
+      <!-- Results View -->
+      <section id="resultView" class="view hidden">
+        <div class="result-card-inner">
+          <div class="result-badge-icon" id="resultIcon">🏆</div>
+          <h2 class="result-title">Quiz Completed!</h2>
+          <p id="resultCategoryText" class="result-category">Category: Tech</p>
+
+          <div class="score-display">
+            <span id="finalScore" class="score-number">0</span>
+            <span class="score-total">/ 10</span>
+          </div>
+
+          <p id="resultFeedback" class="result-feedback-text">Great job!</p>
+
+          <div class="result-actions">
+            <button id="saveFavoriteBtn" class="btn-secondary">❤️ Save Result</button>
+            <button id="retryBtn" class="btn-primary">Try Again</button>
+            <button id="homeBtn" class="btn-outline">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- History / Favorites Modal View -->
+      <section id="historyView" class="view hidden">
+        <div class="history-header">
+          <h2>Saved Favorites & History</h2>
+          <button id="closeHistoryBtn" class="btn-text">Close ✕</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-msg">No saved results yet.</p>
+        </div>
+        <button id="clearHistoryBtn" class="btn-danger-outline hidden">Clear History</button>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="rain.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
