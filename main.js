@@ -1,13 +1,6 @@
-// Application State
-let allQuestionsData = {};
-let currentCategory = '';
-let currentQuestions = [];
-let currentIndex = 0;
-let score = 0;
-let timer = null;
-let timeLeft = 15;
+// State Variables
+let questionsData = {}, currentCat = '', questions = [], qIdx = 0, score = 0, timer, timeLeft = 15;
 
-// Category Metadata
 const categories = [
   { id: 'tech', title: 'Technology', icon: '💻' },
   { id: 'maths', title: 'Mathematics', icon: '📐' },
@@ -16,271 +9,158 @@ const categories = [
   { id: 'general', title: 'General Knowledge', icon: '🌍' }
 ];
 
-// DOM Elements
-const views = {
-  category: document.getElementById('categoryView'),
-  quiz: document.getElementById('quizView'),
-  result: document.getElementById('resultView'),
-  history: document.getElementById('historyView')
+// Helper to toggle views
+const showView = (id) => {
+  ['categoryView', 'quizView', 'resultView', 'historyView'].forEach(v => {
+    document.getElementById(v).classList.toggle('hidden', v !== id);
+  });
 };
 
-const categoryContainer = document.getElementById('categoryContainer');
-const themeToggle = document.getElementById('themeToggle');
-const historyBtn = document.getElementById('historyBtn');
-const closeHistoryBtn = document.getElementById('closeHistoryBtn');
-const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-const historyList = document.getElementById('historyList');
+// Initialize App
+document.addEventListener('DOMContentLoaded', async () => {
+  // Theme Setup
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.checked = localStorage.getItem('quiz_theme') === 'light';
+  document.body.classList.toggle('light-theme', themeToggle.checked);
+  themeToggle.onchange = () => {
+    document.body.classList.toggle('light-theme', themeToggle.checked);
+    localStorage.setItem('quiz_theme', themeToggle.checked ? 'light' : 'dark');
+  };
 
-const backToCatBtn = document.getElementById('backToCatBtn');
-const categoryBadge = document.getElementById('categoryBadge');
-const timeLeftDisplay = document.getElementById('timeLeft');
-const progressBar = document.getElementById('progressBar');
-const questionCounter = document.getElementById('questionCounter');
-const questionText = document.getElementById('questionText');
-const optionsContainer = document.getElementById('optionsContainer');
-
-const finalScore = document.getElementById('finalScore');
-const resultCategoryText = document.getElementById('resultCategoryText');
-const resultFeedback = document.getElementById('resultFeedback');
-const saveFavoriteBtn = document.getElementById('saveFavoriteBtn');
-const retryBtn = document.getElementById('retryBtn');
-const homeBtn = document.getElementById('homeBtn');
-
-// Initialize Application
-document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
-  renderCategories();
-  fetchQuestionsData();
-  setupEventListeners();
-});
-
-// Theme Switcher Logic
-function initTheme() {
-  const savedTheme = localStorage.getItem('quiz_theme');
-  if (savedTheme === 'light') {
-    document.body.classList.add('light-theme');
-    themeToggle.checked = true;
-  }
-}
-
-themeToggle.addEventListener('change', () => {
-  if (themeToggle.checked) {
-    document.body.classList.add('light-theme');
-    localStorage.setItem('quiz_theme', 'light');
-  } else {
-    document.body.classList.remove('light-theme');
-    localStorage.setItem('quiz_theme', 'dark');
-  }
-});
-
-// Fetch Questions from JSON File
-async function fetchQuestionsData() {
-  try {
-    const response = await fetch('questions.json');
-    if (!response.ok) throw new Error('Failed to load JSON data');
-    allQuestionsData = await response.json();
-  } catch (error) {
-    console.error('Error fetching questions:', error);
-    questionText.innerText = 'Failed to load questions. Please check questions.json file.';
-  }
-}
-
-// Render Category Cards
-function renderCategories() {
-  categoryContainer.innerHTML = '';
-  categories.forEach((cat) => {
+  // Render Categories
+  const catContainer = document.getElementById('categoryContainer');
+  categories.forEach(cat => {
     const card = document.createElement('div');
     card.className = 'cat-card';
-    card.innerHTML = `
-      <div class="cat-info">
-        <span class="cat-icon">${cat.icon}</span>
-        <span class="cat-title">${cat.title}</span>
-      </div>
-      <span class="cat-arrow">→</span>
-    `;
-    card.addEventListener('click', () => startQuiz(cat.id));
-    categoryContainer.appendChild(card);
+    card.innerHTML = `<div class="cat-info"><span>${cat.icon}</span><span>${cat.title}</span></div><span>→</span>`;
+    card.onclick = () => startQuiz(cat.id);
+    catContainer.appendChild(card);
   });
-}
 
-// Navigation Helper
-function showView(viewName) {
-  Object.keys(views).forEach((key) => {
-    if (key === viewName) {
-      views[key].classList.remove('hidden');
-    } else {
-      views[key].classList.add('hidden');
-    }
-  });
-}
-
-// Start Quiz Flow
-function startQuiz(catId) {
-  currentCategory = catId;
-  currentQuestions = allQuestionsData[catId] || [];
-  currentIndex = 0;
-  score = 0;
-
-  if (currentQuestions.length === 0) {
-    alert('No questions found for this category.');
-    return;
+  // Fetch Questions
+  try {
+    const res = await fetch('questions.json');
+    questionsData = await res.json();
+  } catch (e) {
+    document.getElementById('questionText').innerText = 'Error loading questions.';
   }
 
-  const catObj = categories.find((c) => c.id === catId);
-  categoryBadge.innerText = catObj ? catObj.title : catId;
+  setupNavigation();
+});
 
-  showView('quiz');
+// Start Quiz Logic
+function startQuiz(catId) {
+  currentCat = catId;
+  questions = questionsData[catId] || [];
+  if (!questions.length) return alert('No questions found!');
+  qIdx = score = 0;
+  
+  const cat = categories.find(c => c.id === catId);
+  document.getElementById('categoryBadge').innerText = cat ? cat.title : catId;
+  showView('quizView');
   loadQuestion();
 }
 
-// Load Current Question
+// Load Question Logic
 function loadQuestion() {
-  resetTimer();
-  const q = currentQuestions[currentIndex];
+  clearInterval(timer);
+  const q = questions[qIdx];
+  document.getElementById('questionCounter').innerText = `Question ${qIdx + 1} of ${questions.length}`;
+  document.getElementById('questionText').innerText = q.question;
+  document.getElementById('progressBar').style.width = `${((qIdx + 1) / questions.length) * 100}%`;
 
-  questionCounter.innerText = `Question ${currentIndex + 1} of ${currentQuestions.length}`;
-  questionText.innerText = q.question;
-
-  const progressPercent = ((currentIndex + 1) / currentQuestions.length) * 100;
-  progressBar.style.width = `${progressPercent}%`;
-
-  optionsContainer.innerHTML = '';
-  q.options.forEach((optText, idx) => {
+  const opts = document.getElementById('optionsContainer');
+  opts.innerHTML = '';
+  q.options.forEach((opt, idx) => {
     const btn = document.createElement('button');
     btn.className = 'opt-btn';
-    btn.innerText = optText;
-    btn.addEventListener('click', () => handleAnswerSelect(idx, btn));
-    optionsContainer.appendChild(btn);
+    btn.innerText = opt;
+    btn.onclick = () => selectAnswer(idx, btn);
+    opts.appendChild(btn);
   });
 
-  startTimer();
-}
-
-// Handle Answer Selection & Instant Feedback
-function handleAnswerSelect(selectedIdx, btnElement) {
-  clearInterval(timer);
-  const correctIdx = currentQuestions[currentIndex].answer;
-  const allBtns = optionsContainer.querySelectorAll('.opt-btn');
-
-  allBtns.forEach((b) => (b.disabled = true));
-
-  if (selectedIdx === correctIdx) {
-    btnElement.classList.add('correct');
-    score++;
-  } else {
-    if (btnElement) btnElement.classList.add('wrong');
-    if (allBtns[correctIdx]) allBtns[correctIdx].classList.add('correct');
-  }
-
-  setTimeout(() => {
-    currentIndex++;
-    if (currentIndex < currentQuestions.length) {
-      loadQuestion();
-    } else {
-      showResults();
-    }
-  }, 1300);
-}
-
-// Timer Controls
-function startTimer() {
+  // Timer Setup (15s)
   timeLeft = 15;
-  timeLeftDisplay.innerText = timeLeft;
+  document.getElementById('timeLeft').innerText = timeLeft;
   timer = setInterval(() => {
-    timeLeft--;
-    timeLeftDisplay.innerText = timeLeft;
-    if (timeLeft <= 0) {
-      clearInterval(timer);
-      handleAnswerSelect(-1, null);
-    }
+    document.getElementById('timeLeft').innerText = --timeLeft;
+    if (timeLeft <= 0) selectAnswer(-1, null);
   }, 1000);
 }
 
-function resetTimer() {
+// Answer Selection Logic
+function selectAnswer(selectedIdx, btn) {
   clearInterval(timer);
-}
+  const correctIdx = questions[qIdx].answer;
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
 
-// Show Quiz Results
-function showResults() {
-  showView('result');
-  const catObj = categories.find((c) => c.id === currentCategory);
-  resultCategoryText.innerText = `Category: ${catObj ? catObj.title : currentCategory}`;
-  finalScore.innerText = score;
-
-  const percentage = (score / currentQuestions.length) * 100;
-  if (percentage >= 80) {
-    resultFeedback.innerText = 'Outstanding Performance! 🌟';
-  } else if (percentage >= 50) {
-    resultFeedback.innerText = 'Good job! Keep practicing! 👍';
+  if (selectedIdx === correctIdx) {
+    btn?.classList.add('correct');
+    score++;
   } else {
-    resultFeedback.innerText = 'Don\'t give up! Try again! 💪';
+    btn?.classList.add('wrong');
+    allBtns[correctIdx]?.classList.add('correct');
   }
+
+  setTimeout(() => {
+    if (++qIdx < questions.length) loadQuestion();
+    else showResults();
+  }, 1300);
 }
 
-// Save Favorites / History to LocalStorage
-function saveResultToFavorites() {
-  const catObj = categories.find((c) => c.id === currentCategory);
-  const history = JSON.parse(localStorage.getItem('quiz_history')) || [];
+// Show Results Page
+function showResults() {
+  showView('resultView');
+  const cat = categories.find(c => c.id === currentCat);
+  document.getElementById('resultCategoryText').innerText = `Category: ${cat ? cat.title : currentCat}`;
+  document.getElementById('finalScore').innerText = score;
 
-  const record = {
-    id: Date.now(),
-    category: catObj ? catObj.title : currentCategory,
-    score: score,
-    total: currentQuestions.length,
+  const pct = (score / questions.length) * 100;
+  document.getElementById('resultFeedback').innerText = 
+    pct >= 80 ? 'Outstanding Performance! 🌟' : pct >= 50 ? 'Good job! 👍' : 'Try again! 💪';
+}
+
+// History & Favorites (LocalStorage)
+function saveToFavorites() {
+  const cat = categories.find(c => c.id === currentCat);
+  const history = JSON.parse(localStorage.getItem('quiz_history') || '[]');
+  history.unshift({
+    category: cat ? cat.title : currentCat,
+    score, total: questions.length,
     date: new Date().toLocaleDateString()
-  };
-
-  history.unshift(record);
+  });
   localStorage.setItem('quiz_history', JSON.stringify(history));
-  alert('Result saved to Favorites successfully!');
+  alert('Result saved to Favorites!');
 }
 
-// Render History Modal
 function renderHistory() {
-  const history = JSON.parse(localStorage.getItem('quiz_history')) || [];
-  historyList.innerHTML = '';
+  const history = JSON.parse(localStorage.getItem('quiz_history') || '[]');
+  const list = document.getElementById('historyList');
+  list.innerHTML = history.length ? '' : '<p class="empty-msg">No saved results yet.</p>';
+  document.getElementById('clearHistoryBtn').classList.toggle('hidden', !history.length);
 
-  if (history.length === 0) {
-    historyList.innerHTML = '<p class="empty-msg">No saved results yet.</p>';
-    clearHistoryBtn.classList.add('hidden');
-    return;
-  }
-
-  clearHistoryBtn.classList.remove('hidden');
-  history.forEach((item) => {
-    const div = document.createElement('div');
-    div.className = 'history-item';
-    div.innerHTML = `
-      <div>
-        <strong>${item.category}</strong><br>
-        <small style="color: var(--text-muted);">${item.date}</small>
-      </div>
-      <div style="font-weight: 700; color: var(--accent-color);">
-        ${item.score} / ${item.total}
-      </div>
-    `;
-    historyList.appendChild(div);
+  history.forEach(item => {
+    list.innerHTML += `
+      <div class="history-item">
+        <div><strong>${item.category}</strong><br><small style="color:var(--text-muted);">${item.date}</small></div>
+        <div style="font-weight:700; color:var(--accent-color);">${item.score} / ${item.total}</div>
+      </div>`;
   });
 }
 
-// Event Listeners Setup
-function setupEventListeners() {
-  backToCatBtn.addEventListener('click', () => showView('category'));
-  homeBtn.addEventListener('click', () => showView('category'));
-  retryBtn.addEventListener('click', () => startQuiz(currentCategory));
-  saveFavoriteBtn.addEventListener('click', saveResultToFavorites);
-
-  historyBtn.addEventListener('click', () => {
-    renderHistory();
-    showView('history');
-  });
-
-  closeHistoryBtn.addEventListener('click', () => showView('category'));
-
-  clearHistoryBtn.addEventListener('click', () => {
-    if (confirm('Are you sure you want to clear all history?')) {
+// Navigation Events
+function setupNavigation() {
+  document.getElementById('backToCatBtn').onclick = () => showView('categoryView');
+  document.getElementById('homeBtn').onclick = () => showView('categoryView');
+  document.getElementById('retryBtn').onclick = () => startQuiz(currentCat);
+  document.getElementById('saveFavoriteBtn').onclick = saveToFavorites;
+  document.getElementById('historyBtn').onclick = () => { renderHistory(); showView('historyView'); };
+  document.getElementById('closeHistoryBtn').onclick = () => showView('categoryView');
+  document.getElementById('clearHistoryBtn').onclick = () => {
+    if (confirm('Clear all history?')) {
       localStorage.removeItem('quiz_history');
       renderHistory();
     }
-  });
+  };
 }
